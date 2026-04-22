@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainAid — Transparent. Accountable. Impactful.</title>
+  <style>
+    :root {
+      --blue: #1a3f6f;
+      --blue-mid: #1e5298;
+      --blue-light: #2b72d8;
+      --blue-xlight: #e8f0fb;
+      --blue-pale: #f2f6fd;
+      --teal: #0d8a7a;
+      --teal-light: #12b09c;
+      --teal-xlight: #e6f7f5;
+      --amber: #d97706;
+      --amber-light: #f59e0b;
+      --amber-pale: #fef9ec;
+      --green: #16a34a;
+      --green-xlight: #dcfce7;
+      --dark: #0d1b2e;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --white: #ffffff;
+      --off-white: #f8fafc;
+      --border: #e2e8f0;
+      --border-light: #f1f5f9;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+      height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 64px;
+    }
+
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .logo-name { font-size: 1.25rem; font-weight: 800; color: var(--blue); letter-spacing: -0.02em; }
+    .logo-name span { color: var(--teal); }
+
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .btn { display: inline-block; padding: 10px 24px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-blue { background: var(--blue); color: white; }
+    .btn-blue:hover { background: var(--blue-mid); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,63,111,0.3); }
+    .btn-outline { border: 2px solid var(--blue); color: var(--blue); background: transparent; }
+    .btn-outline:hover { background: var(--blue-xlight); }
+    .btn-teal { background: var(--teal); color: white; }
+    .btn-teal:hover { background: var(--teal-light); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,138,122,0.3); }
+    .btn-lg { padding: 14px 36px; font-size: 1.05rem; border-radius: 10px; }
+
+    /* ── HERO ── */
+    #hero {
+      background: linear-gradient(160deg, #eef4ff 0%, #ffffff 50%);
+      padding: 88px 64px 0;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--blue-xlight); border: 1px solid #b8cff0;
+      border-radius: 100px; padding: 5px 14px;
+      font-size: 0.82rem; color: var(--blue); font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .badge-dot { width: 7px; height: 7px; background: var(--blue-light); border-radius: 50%; animation: blink 2s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    h1 { font-size: clamp(2.6rem, 4.5vw, 3.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--dark); margin-bottom: 20px; }
+    h1 .blue { color: var(--blue-light); }
+    h1 .teal { color: var(--teal); }
+
+    .hero-sub { font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 36px; max-width: 500px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+
+    .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .hstat { display: flex; flex-direction: column; }
+    .hstat-num { font-size: 1.8rem; font-weight: 800; color: var(--blue); line-height: 1; }
+    .hstat-label { font-size: 0.78rem; color: var(--text-light); margin-top: 3px; }
+
+    /* Flow diagram */
+    .hero-visual {
+      display: flex; flex-direction: column; gap: 0;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 8px 48px rgba(26,63,111,0.1);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .visual-header {
+      background: var(--blue);
+      padding: 16px 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+    .visual-title { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-left: 6px; font-weight: 600; }
+
+    .flow-steps { padding: 24px; display: flex; flex-direction: column; gap: 0; }
+
+    .flow-step {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      position: relative;
+    }
+    .flow-step:last-child { border-bottom: none; }
+
+    .flow-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 700; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .flow-num.blue { background: var(--blue); color: white; }
+    .flow-num.teal { background: var(--teal); color: white; }
+    .flow-num.amber { background: var(--amber); color: white; }
+    .flow-num.green { background: var(--green); color: white; }
+
+    .flow-content { flex: 1; }
+    .flow-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+    .flow-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .flow-status {
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+    }
+    .flow-status.done { background: var(--green-xlight); color: var(--green); }
+    .flow-status.active { background: var(--amber-pale); color: var(--amber); animation: pulse 2s infinite; }
+    .flow-status.locked { background: var(--blue-xlight); color: var(--blue); }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+    .tx-hash {
+      background: var(--off-white); border: 1px solid var(--border-light);
+      border-radius: 8px; padding: 10px 14px; margin: 0 24px 16px;
+      font-family: monospace; font-size: 0.75rem; color: var(--text-light);
+    }
+    .tx-hash span { color: var(--blue-light); }
+
+    /* ── STRIP ── */
+    .stats-strip {
+      background: var(--blue);
+      padding: 28px 64px;
+      display: flex; justify-content: space-around; align-items: center;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .sstat { text-align: center; }
+    .sstat-num { font-size: 2rem; font-weight: 800; color: white; line-height: 1; }
+    .sstat-label { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 96px 64px; max-width: 1200px; margin: 0 auto; }
+    .section-alt { background: var(--off-white); padding: 96px 0; }
+    .section-alt .inner { max-width: 1200px; margin: 0 auto; padding: 0 64px; }
+
+    .eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .sub { font-size: 1.05rem; color: var(--text-muted); max-width: 560px; line-height: 1.8; margin-bottom: 56px; }
+
+    /* ── PROBLEM ── */
+    .problem-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-bottom: 48px; }
+
+    .prob-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 32px 28px;
+      transition: all 0.25s; text-align: center;
+    }
+    .prob-card:hover { border-color: #b8cff0; box-shadow: 0 8px 32px rgba(26,63,111,0.08); transform: translateY(-4px); }
+
+    .prob-num { font-size: 3rem; font-weight: 800; line-height: 1; margin-bottom: 8px; }
+    .prob-num.red { color: #dc2626; }
+    .prob-num.amber { color: var(--amber); }
+    .prob-num.blue { color: var(--blue-light); }
+
+    .prob-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .prob-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+
+    .problem-callout {
+      background: linear-gradient(135deg, #fef2f2, #fff8f0);
+      border: 1.5px solid #fca5a5;
+      border-radius: 12px; padding: 28px 36px; text-align: center;
+    }
+    .problem-callout p { font-size: 1.1rem; color: var(--text); }
+    .problem-callout strong { color: #dc2626; }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; position: relative; }
+    .how-grid::before {
+      content: ''; position: absolute; top: 28px; left: 10%; right: 10%;
+      height: 2px; background: linear-gradient(90deg, var(--blue), var(--teal)); z-index: 0;
+    }
+
+    .how-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+
+    .how-circle {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; margin: 0 auto 20px;
+      border: 3px solid var(--blue); background: var(--white);
+      position: relative; z-index: 1;
+    }
+    .how-step:nth-child(odd) .how-circle { background: var(--blue); }
+
+    .how-step h3 { font-size: 0.97rem; font-weight: 700; margin-bottom: 8px; }
+    .how-step p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── FEATURES ── */
+    .features-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 24px; }
+
+    .feat-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 16px; padding: 36px 32px;
+      transition: all 0.25s;
+    }
+    .feat-card:hover { border-color: #b8d8e8; box-shadow: 0 8px 32px rgba(13,138,122,0.08); transform: translateY(-4px); }
+    .feat-card.highlight { background: linear-gradient(135deg, var(--blue), var(--blue-mid)); color: white; border-color: var(--blue); }
+
+    .feat-icon { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+    .feat-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .feat-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.8; }
+    .feat-card.highlight p { color: rgba(255,255,255,0.8); }
+    .feat-card.highlight h3 { color: white; }
+
+    .feat-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .feat-bullets li { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 8px; align-items: flex-start; }
+    .feat-bullets li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+    .feat-card.highlight .feat-bullets li { color: rgba(255,255,255,0.85); }
+    .feat-card.highlight .feat-bullets li::before { color: #7dd3fc; }
+
+    /* ── ORACLE ── */
+    .oracle-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .oracle-visual {
+      background: var(--dark); border-radius: 20px; padding: 32px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .oracle-title { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
+
+    .oracle-layer {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 16px 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .o-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .o-content { flex: 1; }
+    .o-name { font-size: 0.9rem; font-weight: 700; color: white; margin-bottom: 3px; }
+    .o-desc { font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.4; }
+    .o-badge { padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 700; flex-shrink: 0; }
+    .o-badge.green { background: rgba(22,163,74,0.2); color: #4ade80; border: 1px solid rgba(22,163,74,0.3); }
+    .o-badge.amber { background: rgba(217,119,6,0.2); color: #fbbf24; border: 1px solid rgba(217,119,6,0.3); }
+    .o-badge.blue { background: rgba(43,114,216,0.2); color: #93c5fd; border: 1px solid rgba(43,114,216,0.3); }
+
+    .threshold-bar {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 14px 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .threshold-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); }
+    .threshold-val { font-size: 1rem; font-weight: 800; color: #4ade80; }
+    .threshold-sub { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-align: right; }
+
+    .oracle-info { }
+    .oracle-info h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 14px; }
+    .oracle-info p { font-size: 0.97rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+    .oracle-points { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .oracle-points li { display: flex; gap: 10px; font-size: 0.92rem; color: var(--text-muted); align-items: flex-start; }
+    .oracle-points li::before { content: '→'; color: var(--blue-light); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── GOVERNANCE ── */
+    .gov-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+
+    .gov-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 12px; padding: 24px 20px; text-align: center;
+      transition: all 0.2s;
+    }
+    .gov-card:hover { border-color: var(--blue); box-shadow: 0 4px 20px rgba(26,63,111,0.1); }
+    .gov-icon { font-size: 2rem; margin-bottom: 12px; }
+    .gov-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 8px; }
+    .gov-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+    .gov-process {
+      background: var(--blue-pale); border: 1.5px solid #b8cff0;
+      border-radius: 12px; padding: 28px 36px; margin-top: 40px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .gov-proc-item { text-align: center; flex: 1; min-width: 150px; }
+    .gp-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .gp-label { font-size: 0.82rem; font-weight: 600; color: var(--blue); }
+    .gp-sep { font-size: 1.4rem; color: var(--text-light); }
+
+    /* ── IMPACT ── */
+    .impact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .impact-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 12px; padding: 28px 20px; text-align: center;
+      transition: all 0.2s;
+    }
+    .impact-card:hover { border-color: var(--teal); box-shadow: 0 4px 20px rgba(13,138,122,0.1); }
+    .impact-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+    .impact-num { font-size: 2rem; font-weight: 800; color: var(--teal); line-height: 1; margin-bottom: 6px; }
+    .impact-label { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── USE CASES ── */
+    .cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .case-card {
+      background: var(--white); border: 1.5px solid var(--border-light); border-radius: 14px; padding: 30px 24px;
+      transition: all 0.25s;
+    }
+    .case-card:hover { border-color: var(--teal); box-shadow: 0 6px 24px rgba(13,138,122,0.08); transform: translateY(-3px); }
+    .case-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .case-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .case-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+    .case-tag {
+      display: inline-block; margin-top: 14px;
+      padding: 3px 10px; border-radius: 100px;
+      font-size: 0.72rem; font-weight: 700;
+      background: var(--teal-xlight); color: var(--teal); border: 1px solid #9dd6d0;
+    }
+
+    /* ── WHO IS IT FOR ── */
+    .who-split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .who-card {
+      border: 1.5px solid var(--border-light); border-radius: 16px; padding: 36px 32px;
+      transition: all 0.25s;
+    }
+    .who-card:hover { border-color: var(--blue); box-shadow: 0 6px 24px rgba(26,63,111,0.08); }
+    .who-card.primary { background: var(--blue); border-color: var(--blue); }
+    .who-icon { font-size: 2.5rem; margin-bottom: 16px; display: block; }
+    .who-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+    .who-card p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 16px; }
+    .who-card.primary h3, .who-card.primary p { color: rgba(255,255,255,0.9); }
+    .who-card.primary p { color: rgba(255,255,255,0.75); }
+    .who-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .who-bullets li { font-size: 0.88rem; color: var(--text-muted); display: flex; gap: 8px; }
+    .who-bullets li::before { content: '✓'; color: var(--teal); font-weight: 700; flex-shrink: 0; }
+    .who-card.primary .who-bullets li { color: rgba(255,255,255,0.8); }
+    .who-card.primary .who-bullets li::before { color: #7dd3fc; }
+
+    /* ── CTA ── */
+    #cta {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--blue) 60%, #1e6fd8 100%);
+      padding: 96px 64px; text-align: center;
+    }
+    #cta .eyebrow { color: rgba(255,255,255,0.6); }
+    #cta h2 { color: white; font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+    #cta p { color: rgba(255,255,255,0.75); font-size: 1.1rem; line-height: 1.8; margin-bottom: 40px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+    .cta-options { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+    .cta-box {
+      background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.2);
+      border-radius: 16px; padding: 32px 28px; text-align: center;
+      width: 260px; transition: all 0.2s;
+    }
+    .cta-box:hover { background: rgba(255,255,255,0.14); transform: translateY(-3px); }
+    .cta-box-icon { font-size: 2rem; margin-bottom: 12px; }
+    .cta-box h4 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 8px; }
+    .cta-box p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 16px; }
+
+    .btn-white { background: white; color: var(--blue); font-weight: 700; }
+    .btn-white:hover { background: #f0f4ff; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+
+    .cta-note { font-size: 0.82rem; color: rgba(255,255,255,0.45); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,255,255,0.45); padding: 56px 64px 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+    .footer-brand .fn { color: white; font-size: 1.15rem; font-weight: 800; display: block; margin-bottom: 12px; }
+    .footer-brand .fn span { color: var(--teal-light); }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 240px; }
+    .fcol h4 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 16px; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .fcol ul li a { font-size: 0.88rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .fcol ul li a:hover { color: rgba(255,255,255,0.9); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-bottom p { font-size: 0.82rem; }
+    .chain-tag { font-family: monospace; font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; padding: 64px 24px 0; }
+      .hero-visual { display: none; }
+      .section, .section-alt .inner { padding: 64px 24px; }
+      .problem-grid, .how-grid, .gov-grid, .impact-grid { grid-template-columns: repeat(2,1fr); }
+      .how-grid::before { display: none; }
+      .features-grid, .oracle-wrap, .who-split { grid-template-columns: 1fr; }
+      .cases-grid { grid-template-columns: 1fr; }
+      .cta-options { flex-direction: column; align-items: center; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 48px 24px 28px; }
+      #cta { padding: 64px 24px; }
+      .stats-strip { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">⛓️</div>
+    <span class="logo-name">Chain<span>Aid</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#who">Who It's For</a></li>
+    <li><a href="#usecases">Use Cases</a></li>
+    <li><a href="#cta" class="btn btn-outline">Log In</a></li>
+    <li><a href="#cta" class="btn btn-blue">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="overflow:hidden;">
+<section id="hero">
+  <div>
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Blockchain-powered aid accountability
+    </div>
+    <h1>Aid That <span class="teal">Actually Reaches</span> the People Who <span class="blue">Need It</span></h1>
+    <p class="hero-sub">ChainAid locks donor funds in a smart contract and releases them automatically — only when real-world milestones are independently verified. Every dollar traceable. Every outcome provable.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-blue btn-lg">Start a Campaign</a>
+      <a href="#how" class="btn btn-outline btn-lg">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">100%</span><span class="hstat-label">Donor visibility</span></div>
+      <div class="hstat"><span class="hstat-num">0</span><span class="hstat-label">Single points of failure</span></div>
+      <div class="hstat"><span class="hstat-num">Real-time</span><span class="hstat-label">Milestone tracking</span></div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="visual-header">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="visual-title">ChainAid · Live Project: School Construction — Zambia</span>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num blue">1</div>
+        <div class="flow-content">
+          <div class="flow-title">Donor deposits $50,000</div>
+          <div class="flow-desc">Funds locked in smart contract · Cannot be accessed until milestone verified</div>
+        </div>
+        <div class="flow-status done">✓ Done</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num teal">2</div>
+        <div class="flow-content">
+          <div class="flow-title">Foundation milestone verified</div>
+          <div class="flow-desc">Satellite imagery + 4/5 auditors confirmed · $12,500 released</div>
+        </div>
+        <div class="flow-status done">✓ Done</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num amber">3</div>
+        <div class="flow-content">
+          <div class="flow-title">Walls &amp; Roof — verification in progress</div>
+          <div class="flow-desc">3/5 auditors confirmed · Awaiting 2 more votes · $12,500 pending</div>
+        </div>
+        <div class="flow-status active">⏳ Verifying</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num green">4</div>
+        <div class="flow-content">
+          <div class="flow-title">Completion + community sign-off</div>
+          <div class="flow-desc">Final $25,000 locked until SMS confirmation from beneficiaries</div>
+        </div>
+        <div class="flow-status locked">🔒 Locked</div>
+      </div>
+    </div>
+    <div class="tx-hash">TX: <span>0x3f8a…b92c</span> · Block 19,847,221 · <span>Immutable on-chain record</span></div>
+  </div>
+</section>
+</div>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="sstat"><div class="sstat-num">$30B+</div><div class="sstat-label">Lost to aid corruption annually</div></div>
+  <div class="sstat"><div class="sstat-num">1 in 3</div><div class="sstat-label">Aid projects fail to meet their goals</div></div>
+  <div class="sstat"><div class="sstat-num">0%</div><div class="sstat-label">Of donors see verified outcomes</div></div>
+  <div class="sstat"><div class="sstat-num">$0</div><div class="sstat-label">Can be released without verification</div></div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem" class="section">
+  <p class="eyebrow">The Problem</p>
+  <h2>The Global Aid System Is Broken</h2>
+  <p class="sub">Trillions of dollars have flowed through humanitarian aid channels over decades. Yet corruption, opacity, and inefficiency mean most donors have no idea whether their money made any difference at all.</p>
+
+  <div class="problem-grid">
+    <div class="prob-card">
+      <div class="prob-num red">$30B+</div>
+      <h3>Lost to Corruption Annually</h3>
+      <p>Over thirty billion dollars in aid is diverted, misappropriated, or wasted every year — funds that were meant to feed, shelter, and educate the world's most vulnerable people.</p>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num amber">1 in 3</div>
+      <h3>Projects Fail to Meet Goals</h3>
+      <p>A third of all aid projects do not deliver what they promised. Without accountability structures, implementing organisations face no consequences for failure — and donors have no recourse.</p>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num blue">0%</div>
+      <h3>Donors See Verified Outcomes</h3>
+      <p>In the traditional aid model, donors write a cheque and hope for the best. There is no mechanism for real-time visibility, verified impact, or proof that money reached its intended destination.</p>
+    </div>
+  </div>
+
+  <div class="problem-callout">
+    <p>Traditional aid systems are <strong>opaque, slow, and unaccountable.</strong> Donors give money into a black box — with no visibility on whether it reaches those who need it most. ChainAid was built to fix this.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">How It Works</p>
+    <h2>Funds Only Move When Progress Is Proven</h2>
+    <p class="sub">Smart contracts on an immutable blockchain replace trust in any single actor. Every milestone must be independently verified before a single dollar moves.</p>
+
+    <div class="how-grid">
+      <div class="how-step">
+        <div class="how-circle">💰</div>
+        <h3>Donor Deposits</h3>
+        <p>A donor contributes to a project. Funds are immediately locked in a tamper-proof smart contract — inaccessible to any individual or organisation.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-circle">🔒</div>
+        <h3>Funds Locked</h3>
+        <p>The smart contract holds funds in escrow. No project manager, government official, or NGO can access them without verified milestone completion.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-circle">✅</div>
+        <h3>Milestone Verified</h3>
+        <p>Satellite imagery, independent auditors, and beneficiary confirmation all contribute to a consensus verification. Threshold reached = verified.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-circle">📤</div>
+        <h3>Funds Released</h3>
+        <p>The smart contract automatically releases the corresponding tranche of funding. No human intervention required. Every transaction is permanent and public.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="section">
+  <p class="eyebrow">Platform Features</p>
+  <h2>Every Layer of Accountability Covered</h2>
+  <p class="sub">ChainAid is not a single tool — it is a complete accountability infrastructure for humanitarian aid, built to work in the real world.</p>
+
+  <div class="features-grid">
+    <div class="feat-card highlight">
+      <span class="feat-icon">🛰️</span>
+      <h3>Multi-Layer Oracle Verification</h3>
+      <p>No single actor can verify a milestone. Three independent layers must agree before funds are released — making manipulation practically impossible.</p>
+      <ul class="feat-bullets">
+        <li>Satellite &amp; drone imagery for physical milestones</li>
+        <li>Independent auditor node voting (3/5 consensus)</li>
+        <li>Beneficiary SMS confirmation from the ground</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">⚡</span>
+      <h3>Adaptive Milestone Logic</h3>
+      <p>Real-world aid is complex. ChainAid's smart contracts are built to flex when circumstances change — without breaking the accountability framework.</p>
+      <ul class="feat-bullets">
+        <li>Force majeure auto-extension via trusted data feeds</li>
+        <li>Governance council vote to restructure milestones</li>
+        <li>Proportional partial releases for partial progress</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">📡</span>
+      <h3>Offline-First &amp; Low-Connectivity</h3>
+      <p>ChainAid is designed to reach the last mile — not just the connected mile. It works in the field without reliable internet access.</p>
+      <ul class="feat-bullets">
+        <li>Data collected offline, synced when connection returns</li>
+        <li>SMS participation on any basic mobile handset</li>
+        <li>Paid community liaison roles for zero-device communities</li>
+      </ul>
+    </div>
+    <div class="feat-card">
+      <span class="feat-icon">🏛️</span>
+      <h3>DAO Governance</h3>
+      <p>The ChainAid platform itself is governed by all stakeholders — no company, government, or individual can control it unilaterally.</p>
+      <ul class="feat-bullets">
+        <li>Supermajority required for any contract change</li>
+        <li>All proposed changes published on-chain before effect</li>
+        <li>Immutable audit log of every governance decision</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ORACLE DEEP DIVE -->
+<section class="section-alt">
+  <div class="inner">
+    <div class="oracle-wrap">
+      <div class="oracle-visual">
+        <div class="oracle-title">Multi-Layer Oracle System</div>
+        <div class="oracle-layer">
+          <div class="o-icon">🛰️</div>
+          <div class="o-content">
+            <div class="o-name">Satellite &amp; Drone Imagery</div>
+            <div class="o-desc">Physical infrastructure verified remotely — a school built, a well dug, crops growing</div>
+          </div>
+          <div class="o-badge green">Verified</div>
+        </div>
+        <div class="oracle-layer">
+          <div class="o-icon">🏢</div>
+          <div class="o-content">
+            <div class="o-name">Independent Auditor Nodes</div>
+            <div class="o-desc">Vetted NGOs and civil society orgs each vote independently</div>
+          </div>
+          <div class="o-badge amber">3 / 5 votes</div>
+        </div>
+        <div class="oracle-layer">
+          <div class="o-icon">📱</div>
+          <div class="o-content">
+            <div class="o-name">Beneficiary Confirmation</div>
+            <div class="o-desc">Community members verify via SMS or app using anonymised voting</div>
+          </div>
+          <div class="o-badge blue">Awaiting</div>
+        </div>
+        <div class="threshold-bar">
+          <div>
+            <div class="threshold-label">Consensus Threshold</div>
+            <div class="threshold-val">3 / 5 Required</div>
+          </div>
+          <div class="threshold-sub">No single actor<br/>can unlock funds</div>
+        </div>
+      </div>
+
+      <div class="oracle-info">
+        <p class="eyebrow">The Verification Engine</p>
+        <h3>Trust Through Consensus, Not Authority</h3>
+        <p>The most fundamental question in any conditional aid system is: who decides whether a milestone has been reached? If a single organisation holds that power, the system is vulnerable to corruption. ChainAid eliminates that risk entirely.</p>
+        <ul class="oracle-points">
+          <li>Physical progress is verified objectively via satellite — no human bias</li>
+          <li>A distributed network of independent auditors each vote separately</li>
+          <li>The communities being served have a direct voice through SMS voting</li>
+          <li>Funds only release when all three layers reach the required threshold</li>
+          <li>No single corrupt actor — no matter how powerful — can unlock funds alone</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOVERNANCE -->
+<section class="section">
+  <p class="eyebrow">Governance</p>
+  <h2>Power Distributed, Not Concentrated</h2>
+  <p class="sub">ChainAid is governed by a Decentralised Autonomous Organisation (DAO) — every key stakeholder has a vote, and no single party can change the rules unilaterally.</p>
+
+  <div class="gov-grid">
+    <div class="gov-card">
+      <div class="gov-icon">💼</div>
+      <h4>Donor Representatives</h4>
+      <p>Institutional and major donors have voting rights on platform governance and milestone restructuring proposals.</p>
+    </div>
+    <div class="gov-card">
+      <div class="gov-icon">🤝</div>
+      <h4>Implementing NGOs</h4>
+      <p>Partner organisations on the ground participate in governance decisions that affect project delivery and milestone design.</p>
+    </div>
+    <div class="gov-card">
+      <div class="gov-icon">🏘️</div>
+      <h4>Community Delegates</h4>
+      <p>Representatives elected from beneficiary communities bring ground-level perspectives to governance votes.</p>
+    </div>
+    <div class="gov-card">
+      <div class="gov-icon">🔍</div>
+      <h4>Independent Auditors</h4>
+      <p>Vetted civil society organisations and audit firms provide independent verification and governance participation.</p>
+    </div>
+  </div>
+
+  <div class="gov-process">
+    <div class="gov-proc-item">
+      <div class="gp-icon">📝</div>
+      <div class="gp-label">Proposal published on-chain</div>
+    </div>
+    <div class="gp-sep">→</div>
+    <div class="gov-proc-item">
+      <div class="gp-icon">💬</div>
+      <div class="gp-label">Deliberation period</div>
+    </div>
+    <div class="gp-sep">→</div>
+    <div class="gov-proc-item">
+      <div class="gp-icon">🗳️</div>
+      <div class="gp-label">Supermajority vote</div>
+    </div>
+    <div class="gp-sep">→</div>
+    <div class="gov-proc-item">
+      <div class="gp-icon">⛓️</div>
+      <div class="gp-label">Change logged immutably</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">Why It Matters</p>
+    <h2>What ChainAid Changes</h2>
+    <p class="sub">Every feature of ChainAid exists to close the gap between what donors intend and what actually happens on the ground.</p>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <span class="impact-icon">👁️</span>
+        <div class="impact-num">100%</div>
+        <div class="impact-label">Donor visibility into every fund movement</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon">🚫</span>
+        <div class="impact-num">Zero</div>
+        <div class="impact-label">Single points of failure or corruption</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon">📊</span>
+        <div class="impact-num">Live</div>
+        <div class="impact-label">Real-time milestone tracking for all stakeholders</div>
+      </div>
+      <div class="impact-card">
+        <span class="impact-icon">🌍</span>
+        <div class="impact-num">Any</div>
+        <div class="impact-label">Connectivity level supported — even offline</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="usecases" class="section">
+  <p class="eyebrow">Use Cases</p>
+  <h2>Built for Every Kind of Impact</h2>
+  <p class="sub">ChainAid works for any project where funds should only move when real-world progress is proven — across sectors, countries, and scales.</p>
+
+  <div class="cases-grid">
+    <div class="case-card">
+      <span class="case-icon">🏫</span>
+      <h3>Education Infrastructure</h3>
+      <p>Fund school construction with milestone releases tied to foundation, walls, roof, and final inspection — verified by satellite and community sign-off.</p>
+      <span class="case-tag">Infrastructure</span>
+    </div>
+    <div class="case-card">
+      <span class="case-icon">💧</span>
+      <h3>Water &amp; Sanitation</h3>
+      <p>Release funds progressively as wells are drilled, pipes laid, and communities confirm access — with no payment until water is actually flowing.</p>
+      <span class="case-tag">WASH</span>
+    </div>
+    <div class="case-card">
+      <span class="case-icon">🌾</span>
+      <h3>Agricultural Development</h3>
+      <p>Tie disbursements to crop planting, growth, and harvest milestones verified through satellite imagery and farmer SMS confirmation.</p>
+      <span class="case-tag">Agriculture</span>
+    </div>
+    <div class="case-card">
+      <span class="case-icon">🏥</span>
+      <h3>Healthcare Projects</h3>
+      <p>Fund clinic construction, medical equipment delivery, and community health outcomes — with each tranche released only on verified completion.</p>
+      <span class="case-tag">Health</span>
+    </div>
+    <div class="case-card">
+      <span class="case-icon">🆘</span>
+      <h3>Emergency &amp; Disaster Response</h3>
+      <p>Deploy emergency funds rapidly while maintaining accountability — adaptive milestone logic handles changing circumstances without cancelling critical relief.</p>
+      <span class="case-tag">Humanitarian</span>
+    </div>
+    <div class="case-card">
+      <span class="case-icon">🏘️</span>
+      <h3>Community Development</h3>
+      <p>Fund multi-year community programmes with governance council oversight and beneficiary voice built into every stage of verification.</p>
+      <span class="case-tag">Development</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section id="who" class="section-alt">
+  <div class="inner">
+    <p class="eyebrow">Who It's For</p>
+    <h2>Built for Everyone in the Aid Chain</h2>
+    <p class="sub">Whether you give, implement, audit, or receive — ChainAid gives you the role and visibility you deserve.</p>
+
+    <div class="who-split">
+      <div class="who-card primary">
+        <span class="who-icon">💼</span>
+        <h3>Donors &amp; Funders</h3>
+        <p>For the first time, you can watch your donation move in real time — tied to provable achievements, not promises. Know your money is working.</p>
+        <ul class="who-bullets">
+          <li>Real-time dashboard showing every fund movement</li>
+          <li>Verified milestone reports with evidence</li>
+          <li>Governance voting rights on your funded projects</li>
+          <li>Automatic refund mechanisms if milestones fail</li>
+        </ul>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="who-card">
+          <span class="who-icon" style="font-size: 1.8rem;">🤝</span>
+          <h3>Implementing NGOs &amp; Organisations</h3>
+          <p>Use ChainAid to demonstrate your accountability to donors, access larger funding pools, and build a verifiable track record of impact that compounds over time.</p>
+          <ul class="who-bullets">
+            <li>Attract institutional donors who demand accountability</li>
+            <li>Reduce reporting burden with on-chain audit trails</li>
+            <li>Participate in governance to shape platform rules</li>
+          </ul>
+        </div>
+        <div class="who-card">
+          <span class="who-icon" style="font-size: 1.8rem;">🏘️</span>
+          <h3>Communities &amp; Beneficiaries</h3>
+          <p>For the first time, the people aid is meant to serve have a verified voice. Your SMS confirmation matters — no project can claim completion without it.</p>
+          <ul class="who-bullets">
+            <li>Participate via basic SMS — no smartphone needed</li>
+            <li>Community delegates join the governance DAO</li>
+            <li>Anonymised voting prevents coercion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="eyebrow">Get Started</p>
+  <h2>Let's Build This Together</h2>
+  <p>Whether you're a donor who wants to know your money is working, an NGO ready to prove your impact, or an institution looking to transform aid accountability — ChainAid is ready for you.</p>
+
+  <div class="cta-options">
+    <div class="cta-box">
+      <div class="cta-box-icon">💰</div>
+      <h4>I'm a Donor</h4>
+      <p>Start funding projects with full transparency and real-time milestone tracking.</p>
+      <a href="#" class="btn btn-white">Fund a Project</a>
+    </div>
+    <div class="cta-box">
+      <div class="cta-box-icon">🤝</div>
+      <h4>I'm an NGO</h4>
+      <p>List your projects on ChainAid and unlock a new tier of accountable funding.</p>
+      <a href="#" class="btn btn-white">Register Your NGO</a>
+    </div>
+    <div class="cta-box">
+      <div class="cta-box-icon">🏛️</div>
+      <h4>I'm an Institution</h4>
+      <p>Partner with ChainAid to bring blockchain accountability to your aid programmes.</p>
+      <a href="#" class="btn btn-white">Partner with Us</a>
+    </div>
+  </div>
+
+  <p class="cta-note">Free to join · No intermediary fees · Full transparency guaranteed · DAO-governed</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="fn">Chain<span>Aid</span></span>
+      <p>Transparent. Accountable. Impactful. Blockchain-powered aid distribution that releases funds only when real-world progress is verified.</p>
+    </div>
+    <div class="fcol">
+      <h4>Platform</h4>
+      <ul>
+        <li><a href="#">How It Works</a></li>
+        <li><a href="#">Oracle System</a></li>
+        <li><a href="#">DAO Governance</a></li>
+        <li><a href="#">Smart Contracts</a></li>
+        <li><a href="#">Audit Trail</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>For You</h4>
+      <ul>
+        <li><a href="#">Donors</a></li>
+        <li><a href="#">NGOs</a></li>
+        <li><a href="#">Institutions</a></li>
+        <li><a href="#">Communities</a></li>
+        <li><a href="#">Auditors</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ChainAid. All rights reserved. Decentralised. Transparent. Accountable.</p>
+    <div class="chain-tag">0xChainAid · Every transaction on-chain · Immutable record</div>
+  </div>
+</footer>
+
+</body>
+</html>
